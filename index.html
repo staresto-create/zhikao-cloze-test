@@ -74,6 +74,32 @@
     font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-size:11px; letter-spacing:.12em;
     color:var(--crimson); text-transform:uppercase; margin: 22px 0 10px; display:flex; align-items:center; gap:8px;
   }
+  /* 出題順序（2026-12-03）：三選一按鈕列，真的 radio，鍵盤與螢幕報讀軟體都能用 */
+  .ord-field{margin:0 0 12px;}
+  .ord-field > label{display:block; font-family:'IBM Plex Mono','Noto Sans TC',monospace; font-size:12px; letter-spacing:.08em; color:var(--ink-soft); margin:0 0 6px;}
+  .seg{display:flex; border:1.5px solid var(--rule); border-radius:14px; overflow:hidden; background:var(--surface);}
+  .seg-opt{flex:1; position:relative; cursor:pointer; user-select:none; margin:0;}
+  .seg-opt + .seg-opt{border-left:1.5px solid var(--rule);}
+  .seg-opt input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer;}
+  .seg-opt span{display:flex; align-items:center; justify-content:center; min-height:46px; padding:6px 4px; font-size:14px; color:var(--ink-soft); font-family:'Noto Sans TC',sans-serif; text-align:center;}
+  .seg-opt input:checked + span{background:var(--tint-sage); color:var(--sage); font-weight:700;}
+  .seg-opt input:focus-visible + span{outline:3px solid var(--gold); outline-offset:-3px;}
+  .alt-row{display:flex; gap:8px; margin-top:10px;}
+  .alt-row .ghost-btn{flex:1; font-size:14px; padding:12px 8px;}
+  .btn-hint{font-size:12.5px; color:var(--ink-soft); margin:8px 0 0; line-height:1.7;}
+  .round-list{margin:14px 0 0; padding:0; list-style:none;}
+  .round-list li{display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 12px; padding:9px 0; border-bottom:1px dashed var(--rule); font-size:13.5px; line-height:1.6;}
+  .round-list .rl-main{font-weight:700;}
+  .round-list .rl-sub{color:var(--ink-soft); font-size:12.5px;}
+  .round-prog{text-align:center; font-size:14px; color:var(--ink); margin:14px 0 0; line-height:1.8; white-space:pre-line;}
+  #round{display:none;}
+  .ord-more{margin:0 0 12px; font-size:13px; line-height:1.8; color:var(--ink-soft);}
+  .ord-more summary{cursor:pointer; min-height:28px; font-weight:700; color:var(--ink);}
+  .ord-more > div{margin-top:4px;}
+  #singleOptions.wait .opt{opacity:.55;}
+  .full-select{min-height:44px;}
+  body.inQuiz #toBar{display:none !important;}
+  @media (forced-colors:active){ .seg-opt input:checked + span{outline:2px solid Highlight; outline-offset:-4px;} .seg-opt input:focus-visible + span{outline:3px dashed CanvasText; outline-offset:-2px;} }
   .sec-title::after{content:""; flex:1; height:1px; background:var(--rule);}
   .cat-grid{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px;}
   .cat-chip{
@@ -232,6 +258,9 @@
     font-size:14px; line-height:1.85; color:var(--ink-soft); display:none;
   }
   .translation-box.show{display:block;}
+  .seg-opt span.two{flex-direction:column; gap:1px;}
+  .seg-opt span.seg-sub{display:block; min-height:0; padding:0; font-size:11px; font-weight:400; opacity:.75; background:none;}
+  .translation-box.nozh::before{content:none;}
   .translation-box::before{content:"譯　"; color:var(--crimson); font-family:'Noto Serif TC',serif; font-weight:700;}
   .why-box{
     margin-top:10px; padding:12px 14px; background:var(--tint-sage2); border-radius:3px; border:1px solid var(--rule);
@@ -514,6 +543,10 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
 .printBtn:hover{background:rgba(174,54,38,.1);}
 .printSub{font-size:13px;line-height:1.6;opacity:.85;}
 .printMobile{flex:0 0 100%;font-size:12.5px;line-height:1.7;opacity:.8;}
+.printMobile summary{cursor:pointer;min-height:24px;}
+.quizHome{font:inherit;display:inline-flex;align-items:center;min-height:44px;margin:0 0 6px;padding:0;border:0;background:transparent;font-size:14px;font-weight:700;color:var(--crimson);text-decoration:none;cursor:pointer;}
+.quizHome:hover{text-decoration:underline;text-underline-offset:3px;}
+@media print{.quizHome{display:none !important;}}
 #full.isGraded .printBar{display:none;}
 @media print{.printBar{display:none !important;}}
 </style>
@@ -553,6 +586,30 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
   <div id="home">
   <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../JCEE-vocab-questions/howto.html">怎麼使用這個題庫</a><a href="../JCEE-vocab-questions/find.html">找功能</a></div><div class="ubrow"><span class="ublab">同一題庫</span><a href="y/">歷屆詳解總覽</a><a href="hard/">歷屆最難的 15 題</a><a href="map/">題目地圖</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-topic">篩選文章主題</a><a href="#catFilterSection">篩選文法點</a><a href="#u-year">篩選年份</a></div><div class="ubnote">支援深色模式（夜間模式），會自動配合手機或電腦的外觀設定。</div></nav>
     <div data-start-here></div>
+    <div class="card" id="u-start">
+      <p class="home-lead">今天，先練一回。</p>
+      <p class="home-desc" style="margin-bottom:10px;">不用設定，按下去就開始：文章由易到難，<span style="white-space:nowrap;">下一回</span>接著上一回出。</p>
+      <details class="ord-more"><summary>怎麼排順序？</summary><div>這裡只出歷屆試題。文章依<b>大考中心公布的全體考生答對率</b>由易到難排序（一篇的難易度，是這一篇各題答對率的平均）；沒有官方答對率的文章（補考、補救考試與參考試卷）排在最後，排在最後不代表比較難，只是沒有數據可以排。每篇有 5 到 8 個空格。</div></details>
+      <p class="home-desc" style="margin:0 0 10px;">歷屆試題共 <b class="histP">61</b> 篇，已由易到難排好。</p>
+      <div class="ord-field">
+        <label id="topPLab">一回練幾篇？</label>
+        <div class="seg" role="radiogroup" aria-labelledby="topPLab">
+          <label class="seg-opt"><input type="radio" name="topP" value="1"><span class="two">1 篇<span class="seg-sub">約 5 題</span></span></label>
+          <label class="seg-opt"><input type="radio" name="topP" value="2" checked><span class="two">2 篇<span class="seg-sub">約 10 題</span></span></label>
+          <label class="seg-opt"><input type="radio" name="topP" value="3"><span class="two">3 篇<span class="seg-sub">約 15 題</span></span></label>
+          <label class="seg-opt"><input type="radio" name="topP" value="5"><span class="two">5 篇<span class="seg-sub">約 25 題</span></span></label>
+        </div>
+      </div>
+      <button class="big-btn" style="margin-top:0;" onclick="startOrdered('asc')">開始這一回（由易到難，<span class="topPn">2</span> 篇）</button>
+      <div class="alt-row">
+        <button class="ghost-btn" onclick="startOrdered('desc')">由難到易（<span class="topPn">2</span> 篇）</button>
+        <button class="ghost-btn" onclick="startOrdered('rand')">隨機（<span class="topPn">2</span> 篇）</button>
+      </div>
+      <p class="btn-hint">由難到易，從答對率最低的文章開始；隨機，任意抽文章。</p>
+      <p class="home-desc" style="margin:12px 0 0;"><b>想自己指定年份、文法點、難易度？</b><a href="#u-range" style="color:var(--sage); text-decoration:underline;" onclick="var e=document.getElementById('u-range'); if(e){e.scrollIntoView({behavior:'smooth',block:'start'});} return false;">請到下方「選擇練習模式」設定 ↓</a></p>
+      <div id="progressHost" style="margin-top:12px;"></div>
+      <p class="home-desc" id="passProg" style="margin:-6px 0 0; padding-left:14px; font-size:13px;"></p>
+    </div>
     <p class="home-desc print-note" style="margin:0 0 14px"><b>想用紙本練習？</b>進到題目畫面後，按最上方的「🖨️ 列印成考卷」，印出來就是考卷：空格留白，不含答案、解析和提示。手機和電腦都能印（也可以存成 PDF）。</p>
     <div style="background:var(--tint-sage2); border-left:3px solid var(--sage); border-radius:0; padding:13px 16px; margin-bottom:18px; font-size:13.5px; line-height:1.8; color:var(--ink);">
       克漏字有 <b><span id="statInnerPct">81.6%</span></b> 的線索就在空格所在的那一句裡。要看的是那一句裡的字詞搭配、句型結構與邏輯關係。<br>
@@ -560,8 +617,6 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
       <span style="font-size:11.5px; color:var(--ink-soft);">這個比例是本題庫逐題判定 <span id="statTotalB">310</span> 題歷屆試題後算出來的，不是官方分類。</span>
     </div>
 
-    <button class="big-btn" id="u-start" style="margin-top:0; margin-bottom:20px;" onclick="quickStart()">立即開始 · 隨機 10 題</button>
-    <div id="progressHost" style="margin:-8px 0 20px;"></div>
 
     <div class="status-banner">
       <b>現況說明：</b>目前題庫涵蓋 91–110 年<b>指考</b>文法與轉折詞克漏字（共 <span class="jsTotal">310</span> 題，含補考、敏督利颱風受災地區考生補救考試與參考試卷；每篇文章每個空格都已補齊完整選項），並收錄<b>大考中心公布的官方逐題答對率</b>，讓你知道哪些題目全體考生的答對率特別低（補考、補救考試與參考試卷，大考中心沒有公布逐題答對率）。題庫與解析都已完成，仍持續核對修訂；如果發現題目、答案或解析有疑似錯誤，歡迎告訴老師，謝謝！
@@ -735,7 +790,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
         <span style="font-size:12px; color:var(--ink-soft);">📌 這四句是依「歌劇魅影」的場景自己寫的示範句，不是原著原文。</span><br><br>
 
         <b>🎯 回到考題</b><br>
-        空格在<b>句首</b>附近 → 多半要回頭找上一句的結尾，答案跟前文有掛鉤。<br>
+        空格在<b>句首</b>附近 → 多半要回頭找上一句的結尾，答案跟前文有關聯。<br>
         空格在<b>句尾</b>附近 → 多半是這一句才出現的新東西。<br>
         看到句子長得「怪怪的」（倒裝、替代、成分被搬走）→ 先還原成「誰／什麼＋怎麼了」，再看被搬動的那一塊落在句首還是句尾。
       </div>
@@ -751,7 +806,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
       <div class="dh-body" id="accHelpBody"><!--DIFFTAG-S-->題目下方標示的兩個數字，全部來自<b>大考中心公布的官方統計</b>，不是老師自行估算，也不是從網路蒐集的印象值。（補考、敏督利颱風受災地區考生補救考試與參考試卷，大考中心沒有公布逐題答對率，所以這些題目不會顯示數據，不是資料漏收。）<br>
       <b>答對率（P 值）</b>是全體考生答對這一題的百分比，數字愈低代表題目愈難。本題庫依這個數字分成三級：<b>難</b>（25% 以下）／<b>中</b>（26–75%）／<b>易</b>（76% 以上）；大考中心公布的答對率都是整數。<br>
       <b>鑑別度（D 值）</b>＝高分組考生答對率 － 低分組考生答對率，用來看這一題能不能區分出程度差異。D 值愈高，代表這一題愈能把程度不同的人分開；大考中心說明「良好試題的鑑別度應該要大於0」。<br>
-      <b>D 值為負數的題目，本題庫另外標為「特殊：鑑別度為負」</b>（這類題目仍照答對率算在難、中、易裡）。負值代表低分組考生的答對率反而比高分組高，也就是讀得愈懂的人反而愈容易選錯——通常是某個誘答選項特別容易讓有基礎的人選錯。<b>你在這幾題失手，不必懷疑自己的實力</b>，它們反而是最值得拿出來討論的題目，本題庫會在該題下方另外附上鑑別度分析。<br>
+      <b>D 值為負數的題目，本題庫另外標為「特殊（高分組反而答得差）」</b>（這類題目仍照答對率算在難、中、易裡）。負值代表低分組考生的答對率反而比高分組高，也就是讀得愈懂的人反而愈容易選錯——通常是某個誘答選項特別容易讓有基礎的人選錯。<b>你在這幾題失手，不必懷疑自己的實力</b>，它們反而是最值得拿出來討論的題目，本題庫會在該題下方另外附上鑑別度分析。<br>
       資料來源：大考中心<a href="https://www.ceec.edu.tw/xcepaper/cont?xsmsid=0J066588036013658199&amp;qunit=0J066614378153514816&amp;sid=0K042343829406896328" target="_blank" rel="noopener">《一起來認識學測與指考的試題答對率》↗</a>、<a href="https://www.ceec.edu.tw/xcepaper/cont?xsmsid=0J066588036013658199&amp;qunit=0J066614378153514816&amp;sid=0K073687789378174143" target="_blank" rel="noopener">《一起來認識學測與指考的試題鑑別度》↗</a>，都收在「選才電子報 → 數字真相」專欄。
       </div>
       <div class="dh-toggle" onclick="toggleHelp(this)">▼ 看詳細說明</div><!--DIFFTAG-E-->
@@ -813,7 +868,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
       <div class="dh-toggle" onclick="toggleHelp(this)">▼ 看詳細說明</div><!--DIFFTAG-E-->
     </div>
     <div class="card">
-      <div class="home-lead">選擇練習模式</div>
+      <div class="home-lead" id="u-range">選擇練習模式</div>
       <div class="home-desc">克漏字的每一題都附有整篇文章，單題模式和全文模式都會顯示完整段落。</div>
       <div class="mode-grid">
         <div class="mode-card active" id="modeCardSingle" onclick="selectMode('single')">
@@ -852,9 +907,31 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
       <div class="sec-title">依難易度篩選<span class="diff-hint">（選填，可複選；勾選後就能不限文法分類直接開始練習）</span></div>
       <div class="cat-grid" id="diffGrid"></div>
       <div class="diff-note">
-        難易度依大考中心公布的「全體考生答對率」（P 值）分成三級：<b>難</b>（25% 以下）／<b>中</b>（26–75%）／<b>易</b>（76% 以上）。大考中心公布的答對率都是整數；本題庫以 25%、75% 為切點分成難、中、易。<b>特殊：鑑別度為負</b>是另外的標記，這類題目仍照答對率算在難、中、易裡。鑑別度（D 值）＝高分組答對率－低分組答對率；大考中心說明「良好試題的鑑別度應該要大於0」，若為負值，代表低分組考生的答對率反而比高分組高。<br>
+        難易度依大考中心公布的「全體考生答對率」（P 值）分成三級：<b>難</b>（25% 以下）／<b>中</b>（26–75%）／<b>易</b>（76% 以上）。大考中心公布的答對率都是整數；本題庫以 25%、75% 為切點分成難、中、易。<b>特殊（高分組反而答得差）</b>是另外的標記，這類題目仍照答對率算在難、中、易裡。鑑別度（D 值）＝高分組答對率－低分組答對率；大考中心說明「良好試題的鑑別度應該要大於0」，若為負值，代表低分組考生的答對率反而比高分組高。<br>
         資料來源：大考中心<a href="https://www.ceec.edu.tw/xcepaper/cont?xsmsid=0J066588036013658199&amp;qunit=0J066614378153514816&amp;sid=0K042343829406896328" target="_blank" rel="noopener">《一起來認識學測與指考的試題答對率》↗</a>、<a href="https://www.ceec.edu.tw/xcepaper/cont?xsmsid=0J066588036013658199&amp;qunit=0J066614378153514816&amp;sid=0K073687789378174143" target="_blank" rel="noopener">《一起來認識學測與指考的試題鑑別度》↗</a>，都收在「選才電子報 → 數字真相」專欄。
       </div>
+
+      <div class="sec-title">出題順序與篇數</div>
+      <div class="ord-field">
+        <label id="orderLab">出題順序</label>
+        <div class="seg" role="radiogroup" aria-labelledby="orderLab">
+          <label class="seg-opt"><input type="radio" name="orderSel" value="asc" checked><span>由易到難</span></label>
+          <label class="seg-opt"><input type="radio" name="orderSel" value="desc"><span>由難到易</span></label>
+          <label class="seg-opt"><input type="radio" name="orderSel" value="year"><span>依年份</span></label>
+          <label class="seg-opt"><input type="radio" name="orderSel" value="rand"><span>隨機</span></label>
+        </div>
+      </div>
+      <div class="ord-field">
+        <label id="rangePLab">每回篇數</label>
+        <div class="seg" role="radiogroup" aria-labelledby="rangePLab">
+          <label class="seg-opt"><input type="radio" name="rangeP" value="1"><span>1 篇</span></label>
+          <label class="seg-opt"><input type="radio" name="rangeP" value="2"><span>2 篇</span></label>
+          <label class="seg-opt"><input type="radio" name="rangeP" value="3"><span>3 篇</span></label>
+          <label class="seg-opt"><input type="radio" name="rangeP" value="5"><span>5 篇</span></label>
+          <label class="seg-opt"><input type="radio" name="rangeP" value="0" checked><span>全部</span></label>
+        </div>
+      </div>
+      <details class="ord-more" id="orderNote"><summary>這幾種順序怎麼排？</summary><div><p style="margin:6px 0 0;"><b>由易到難</b>：以一篇文章為單位，先算出這一篇各題全體考生答對率的平均，再從平均最高的文章開始出；<b>由難到易</b>則反過來。兩種順序遇到平均答對率相同的文章，都是年度較新的排前面。</p><p style="margin:6px 0 0;"><b>依年份</b>：新的年度在前；同一年先出正式考試，再出補考或補救考試，參考試卷依施測年度排入，各卷內照題號順序。</p><p style="margin:6px 0 0;"><b>隨機</b>：從符合條件的文章裡任意抽，做過的文章也可能再出現；單題模式下，抽到的文章的空格會打散出題。</p><p style="margin:6px 0 0;"><b>共同的規則</b>：由易到難、由難到易、依年份這三種順序，都會先出你<b>還沒做完</b>的文章（作答過的空格就算做過，答錯也算），做到一半的文章只出還沒做的空格，所以下一回會接著上一回出；如果整個範圍都做過了，就再練一輪。單題模式下，這三種順序都是一篇一篇接著出，同一篇的空格照題號順序。</p><p style="margin:6px 0 0;"><b>沒有答對率的文章</b>：補考、補救考試與參考試卷沒有官方答對率，排在最後（依年份時不特別挪後）。排在最後不代表比較難，只是沒有數據可以排。答對率是各年當屆考生的結果，不同年度只能大致比較。</p></div></details>
 
       <label style="display:flex; align-items:center; gap:8px; margin-top:16px; font-size:13px; color:var(--ink-soft); cursor:pointer; font-family:'IBM Plex Mono','Noto Sans TC',monospace;">
         <input type="checkbox" id="testModeToggle" style="width:16px; height:16px; cursor:pointer;">
@@ -892,7 +969,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
       <div class="sec-title">最近作答記錄</div>
       <div id="histRecent"></div>
       <div class="next-row">
-        <button class="ghost-btn" onclick="backHome()">← 回首頁</button>
+        <button class="ghost-btn" onclick="backHome()">← 回克漏字首頁</button>
         <button class="ghost-btn" onclick="if(confirm('確定要清除學習歷程統計嗎？此動作無法復原（錯題本不會被清除）。')){clearHistory();}">清除歷程紀錄</button>
       </div>
     </div>
@@ -900,7 +977,8 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
 
   <!-- SINGLE MODE -->
   <div id="single">
-    <div class="printBar noPrint"><button type="button" class="printBtn" onclick="safePrint()">🖨️ 列印成考卷</button><span class="printSub">空白試卷，不含答案、解析和提示</span><div class="printMobile">手機上按鈕沒有反應時，也可以：iPhone 點「分享」（沒看到就先點「⋯」）→往下滑點「列印」；<span style="white-space:nowrap">Android（Chrome）</span>點「⋮」→「分享」→「列印」。</div></div>
+    <button type="button" class="quizHome noPrint" onclick="backHome()">← 回克漏字首頁</button>
+    <div class="printBar noPrint"><button type="button" class="printBtn" onclick="safePrint()">🖨️ 列印成考卷</button><span class="printSub">空白試卷，不含答案、解析和提示</span><details class="printMobile"><summary>手機按了沒反應？</summary>手機上按鈕沒有反應時，也可以：iPhone 點「分享」（沒看到就先點「⋯」）→往下滑點「列印」；<span style="white-space:nowrap">Android（Chrome）</span>點「⋮」→「分享」→「列印」。</details></div>
     <div class="quiz-meta">
       <span id="singleSetLabel"></span>
       <span id="singleProgress">0 / 0</span>
@@ -928,7 +1006,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
         </div>
       </div>
       <div class="next-row">
-        <button class="ghost-btn" onclick="backHome()">← 回首頁</button>
+        <button class="ghost-btn" onclick="backHome()">← 回克漏字首頁</button>
         <button class="ghost-btn" id="singleNextBtn" style="display:none;" onclick="nextSingle()">下一題 →</button>
       </div>
     </div>
@@ -936,7 +1014,8 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
 
   <!-- FULL MODE -->
   <div id="full">
-    <div class="printBar noPrint"><button type="button" class="printBtn" onclick="safePrint()">🖨️ 列印成考卷</button><span class="printSub">空白試卷，不含答案、解析和提示</span><div class="printMobile">手機上按鈕沒有反應時，也可以：iPhone 點「分享」（沒看到就先點「⋯」）→往下滑點「列印」；<span style="white-space:nowrap">Android（Chrome）</span>點「⋮」→「分享」→「列印」。</div></div>
+    <button type="button" class="quizHome noPrint" onclick="backHome()">← 回克漏字首頁</button>
+    <div class="printBar noPrint"><button type="button" class="printBtn" onclick="safePrint()">🖨️ 列印成考卷</button><span class="printSub">空白試卷，不含答案、解析和提示</span><details class="printMobile"><summary>手機按了沒反應？</summary>手機上按鈕沒有反應時，也可以：iPhone 點「分享」（沒看到就先點「⋯」）→往下滑點「列印」；<span style="white-space:nowrap">Android（Chrome）</span>點「⋮」→「分享」→「列印」。</details></div>
     <div class="quiz-meta">
       <span id="fullProgress">0 / 0</span>
       <span id="fullWrongBadge"></span>
@@ -960,8 +1039,23 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
         <div class="translation-box show" id="fullTranslation"></div>
       </div>
       <div class="next-row">
-        <button class="ghost-btn" onclick="backHome()">← 回首頁</button>
+        <button class="ghost-btn" onclick="backHome()">← 回克漏字首頁</button>
         <button class="ghost-btn" id="fullNextBtn" style="display:none;" onclick="nextFullPassage()">下一篇 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROUND RESULT -->
+  <div id="round">
+    <div class="card">
+      <div class="home-lead" id="roundTitle">這一回完成了</div>
+      <div class="full-score" id="roundScore"></div>
+      <div class="full-score-label" id="roundSub"></div>
+      <ul class="round-list" id="roundList"></ul>
+      <p class="round-prog" id="roundProg"></p>
+      <button class="big-btn" id="roundNextBtn" style="display:none;" onclick="if(rctx && rctx.next) rctx.next()">接著練下一回</button>
+      <div class="next-row">
+        <button class="ghost-btn" onclick="backHome()">← 回克漏字首頁</button>
       </div>
     </div>
   </div>
@@ -1066,6 +1160,7 @@ async function init(){
   ]);
   PASSAGES = await pRes.json();
   ITEMS = await iRes.json();
+  buildPassMeta(); initOrderUI();
   buildCategoryChips();
   buildYearChips();
   buildTopicChips();
@@ -1384,7 +1479,7 @@ function getDiffTier(it){
 }
 let selectedDiffs = new Set();
 function buildDiffChips(){
-  const labels = {hard:'難（25% 以下）', mid:'中（26–75%）', easy:'易（76% 以上）', special:'特殊：鑑別度為負'};
+  const labels = {hard:'難（25% 以下）', mid:'中（26–75%）', easy:'易（76% 以上）', special:'特殊（高分組反而答得差）'};
   const counts = {hard:0, mid:0, easy:0, special:0};
   ITEMS.forEach(it => { const t = getDiffTier(it); if(t) counts[t]++; if(isSpecial(it)) counts.special++; });
   const grid = document.getElementById('diffGrid');
@@ -1460,6 +1555,7 @@ let singleAnswered = false;
 function clearSetLabel(){
   const el = document.getElementById('singleSetLabel');
   if(el) el.textContent = '';
+  rctx = null; rstats = null;   // 不是「一回」的練習（錯題複習、作業連結、單題連結）結束時，不顯示結果畫面
 }
 
 function startFromSetHash(){
@@ -1530,28 +1626,208 @@ function startSession(){
   const diffOk = it => diffMatch(it);
   const catOk = it => selectedCats.size===0 || selectedCats.has(it.category);
   const yearOk = it => selectedYears.size===0 || selectedYears.has(it.year);
+  const mode = getRangeOrder(), nP = getRangeP();
   if(currentMode === 'single'){
     const filterFn = it => catOk(it) && yearOk(it) && diffOk(it) && topicOk(it);
-  clearSetLabel();
-    singleQueue = buildQueue(filterFn);
-    if(singleQueue.length===0){ alert('這個篩選條件下沒有題目（難易度篩選可能跟其他條件沒有交集）'); return; }
+    const pool = ITEMS.filter(filterFn);
+    if(pool.length===0){ alert('這個篩選條件下沒有題目（難易度篩選可能跟其他條件沒有交集）'); return; }
+    clearSetLabel();
+    const plan = planRound(pool, nP, mode, true, false);
+    singleQueue = plan.items;
     singleIdx = 0;
+    beginRound({mode:mode, nP:nP, all:plan.all, pids:plan.pids, noRate:plan.noRate, label:'符合條件的文章', tag:orderName(mode) + (plan.all ? '' : ' ' + plan.pids.length + ' 篇'), pool:() => ITEMS.filter(filterFn), next:startSession, full:false});
+    setRoundLabel(mode, plan);
     showScreen('single');
     renderSingle();
   } else {
     // 全文模式：不受文法分類篩選影響，一律顯示完整段落所有空格，只依年份、難易度與文章主題篩選
-    startFullMode(it => yearOk(it) && diffOk(it) && topicOk(it));
+    const filterFn = it => yearOk(it) && diffOk(it) && topicOk(it);
+    const pool = ITEMS.filter(filterFn);
+    if(pool.length===0){ alert('這個篩選條件下沒有題目'); return; }
+    const plan = planRound(pool, nP, mode, true, true);
+    startFullMode(null, plan.pids, {mode:mode, nP:nP, all:plan.all, pids:plan.pids, noRate:plan.noRate, label:'符合條件的文章', tag:orderName(mode) + (plan.all ? '' : ' ' + plan.pids.length + ' 篇'), pool:() => ITEMS.filter(filterFn), next:startSession, full:true});
   }
 }
 
-function quickStart(){
+/* 出題順序（2026-12-03）
+   以「一篇」為單位：難易度＝這一篇各題全體考生答對率的平均（同一篇的題目，答對率不是全有就是全無）。
+   由易到難＝平均高的在前；同分時年度新的在前；沒有官方答對率的篇章排在最後（年度新→舊）。
+   優先出還沒做過的文章；範圍內都做過了，就再練一輪。做過的紀錄用站上共用的 SCProgress；
+   瀏覽器擋住儲存時，另外記在記憶體裡，同一次使用中下一回仍會接著往下走。 */
+const LS_ORDER = 'zcClozeOrder', LS_TOPP = 'zcClozeTopP', LS_RANGEP = 'zcClozeRangeP', LS_LAP = 'zcClozeLap';
+const memDone = {}, memTest = {}, lapMem = {};   // memTest：測試模式作答的空格，只留在這一次開啟頁面期間，讓「接著練下一回」不會重複出同一批
+let storageOK = true; try{ localStorage.setItem('__gc','1'); localStorage.removeItem('__gc'); }catch(e){ storageOK = false; }
+let PASS_META = {}, HIST_SET = new Set();
+let rctx = null, rstats = null;
+function buildPassMeta(){
+  PASS_META = {}; HIST_SET = new Set(ITEMS.map(it => it.id));
+  ITEMS.forEach(it => {
+    const m = PASS_META[it.passageId] || (PASS_META[it.passageId] = {rates:[], n:0, minBlank:999, year:it.year});
+    m.n++; if(typeof it.accuracyRate === 'number') m.rates.push(it.accuracyRate);
+    if((it.blankNum||0) < m.minBlank) m.minBlank = it.blankNum||0;
+  });
+  Object.keys(PASS_META).forEach(k => { const m = PASS_META[k]; m.rate = (m.n > 0 && m.rates.length === m.n) ? m.rates.reduce((a,b)=>a+b,0)/m.n : null; });
+}
+function orderName(mode){ return mode==='desc' ? '由難到易' : mode==='rand' ? '隨機' : mode==='year' ? '依年份' : '由易到難'; }
+function shuffled(a){ const r = a.slice(); for(let i=r.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [r[i],r[j]] = [r[j],r[i]]; } return r; }
+/* 年度比較：參考試卷寫的是適用課綱，改用括號裡的施測年；同一年正式考試在前，其次補考、補救考試、參考試卷 */
+function passYearKey(y){
+  y = String(y);
+  const t = y.match(/（(\d+) 年施測）/), n = y.match(/\d+/);
+  const num = t ? +t[1] : (n ? +n[0] : 0);
+  const kind = /^\d+ 年$/.test(y) ? 0 : /補考|補救/.test(y) ? 1 : 2;
+  return [num, kind];
+}
+function passYearCmp(a, b){ const A = passYearKey(a), B = passYearKey(b); return (B[0] - A[0]) || (A[1] - B[1]); }
+function sortPassages(pids, mode){
+  const dir = mode==='desc' ? 1 : -1;   // 由易到難＝平均答對率高的在前
+  return pids.slice().sort((a,b)=>{
+    const A = PASS_META[a], B = PASS_META[b], ra = A.rate!=null && mode!=='year', rb = B.rate!=null && mode!=='year';
+    if(ra !== rb) return ra ? -1 : 1;                              // 沒有答對率的永遠排最後
+    if(ra && A.rate !== B.rate) return dir*(A.rate - B.rate);
+    const c = passYearCmp(A.year, B.year); if(c !== 0) return c;   // 同分（或都沒有答對率）：年度新→舊
+    return (A.minBlank - B.minBlank) || (a < b ? -1 : a > b ? 1 : 0);
+  });
+}
+function doneIdMap(){
+  let m = {}; try{ if(window.SCProgress) m = SCProgress.doneMap('zhikao-cloze') || {}; }catch(e){}
+  if(!testMode){ for(const k in memTest) delete memTest[k]; restoreLapAfterTest(); }
+  return Object.assign({}, m, storageOK ? null : memDone, memTest);   // 只有瀏覽器擋住儲存時，才用記憶體備援（避免「清除進度」後還殘留）；測試模式的作答一律算進這一次的進度
+}
+function readLap(key){
+  if(key in lapMem) return lapMem[key];
+  try{ const o = JSON.parse(localStorage.getItem(LS_LAP)||'{}'); return +o[key] || 0; }catch(e){ return 0; }
+}
+const lapSaved = {};   // 測試模式推進的游標只留在記憶體，離開測試模式就還原
+function restoreLapAfterTest(){ for(const k in lapSaved){ if(lapSaved[k] === undefined) delete lapMem[k]; else lapMem[k] = lapSaved[k]; delete lapSaved[k]; } }
+function writeLap(key, v){
+  if(testMode){ if(!(key in lapSaved)) lapSaved[key] = lapMem[key]; lapMem[key] = v; return; }
+  lapMem[key] = v;
+  try{ const o = JSON.parse(localStorage.getItem(LS_LAP)||'{}'); o[key] = v; localStorage.setItem(LS_LAP, JSON.stringify(o)); }catch(e){}
+}
+/* 從題目池挑出這一回要練的文章與題目。nP＝篇數，0 表示全部。commit 為 true（真的開始練）才會推進第二輪的游標。 */
+function planRound(pool, nP, mode, commit, forFull){
+  const byP = new Map();
+  pool.forEach(it => { if(!byP.has(it.passageId)) byP.set(it.passageId, []); byP.get(it.passageId).push(it); });
+  byP.forEach(a => a.sort((x,y) => (x.blankNum||0) - (y.blankNum||0)));
+  const pids = Array.from(byP.keys());
+  if(!pids.length) return {pids:[], items:[], note:'', noRate:0, all:true};
+  const all = !nP || nP >= pids.length;
+  let picked, note;
+  if(mode === 'rand'){
+    const sh = shuffled(pids); picked = all ? sh : sh.slice(0, nP);
+    note = all ? '（全部，順序打亂）' : '（隨機抽出）';
+  } else {
+    const sorted = sortPassages(pids, mode), done = doneIdMap();
+    const isFresh = p => byP.get(p).some(it => !done[it.id]);
+    const fresh = sorted.filter(isFresh), old = sorted.filter(p => !isFresh(p));
+    note = '（'+orderName(mode)+'，從還沒做過的文章開始）';
+    if(all){
+      picked = fresh.concat(old);
+      if(!fresh.length) note = '（這個範圍的文章你都做過了，現在再練一輪，順序一樣是'+orderName(mode)+'）';
+    } else if(fresh.length >= nP){
+      picked = fresh.slice(0, nP);
+    } else if(!fresh.length){
+      const key = mode+'|'+(forFull?'F':'S')+'|'+old.length+'|'+old[0]+'|'+old[old.length-1];
+      const start = readLap(key) % old.length;
+      picked = []; for(let i=0; i<nP; i++) picked.push(old[(start+i) % old.length]);
+      if(commit) writeLap(key, (start + nP) % old.length);
+      note = '（這個範圍的文章你都做過了，現在再練一輪，順序一樣是'+orderName(mode)+'）';
+    } else {
+      const fill = old.slice(0, nP - fresh.length);
+      picked = fresh.concat(fill);
+      if(commit && fill.length){ const key2 = mode+'|'+(forFull?'F':'S')+'|'+sorted.length+'|'+sorted[0]+'|'+sorted[sorted.length-1]; writeLap(key2, (sorted.indexOf(fill[fill.length-1]) + 1) % sorted.length); }   // 下一回進入第二輪時，從補位的文章之後接著出
+      note = '（還沒做過的只剩 '+fresh.length+' 篇，不夠的從做過的文章補上）';
+    }
+  }
+  const noRate = picked.filter(p => PASS_META[p].rate == null).length;
+  let items = [];
+  if(!forFull){
+    const done = doneIdMap();
+    picked.forEach(p => {
+      const list = byP.get(p), left = list.filter(it => !done[it.id]);
+      items.push.apply(items, (mode !== 'rand' && left.length) ? left : list);   // 這一篇做到一半：只出還沒做的空格
+    });
+    if(mode === 'rand') items = shuffled(items);
+  }
+  return {pids:picked, items:items, note:note, noRate:noRate, all:all};
+}
+function beginRound(ctx){ if(!testMode){ for(const k in memTest) delete memTest[k]; } rctx = ctx; rstats = {n:0, c:0, w:0, byP:{}}; }
+function noteAnswer(it, correct){
+  if(!rstats) return;
+  rstats.n++; if(correct) rstats.c++; else if(!testMode) rstats.w++;
+  const b = rstats.byP[it.passageId] || (rstats.byP[it.passageId] = {n:0, c:0}); b.n++; if(correct) b.c++;
+}
+function setRoundLabel(mode, plan){
+  const el = document.getElementById('singleSetLabel'); if(!el) return;
+  el.textContent = orderName(mode) + (plan.all ? '' : ' ' + plan.pids.length + ' 篇');
+}
+function getChecked(name, ok, dflt){ const r = document.querySelector('input[name="'+name+'"]:checked'); const v = r ? +r.value : dflt; return ok.indexOf(v) >= 0 ? v : dflt; }
+function getTopP(){ return getChecked('topP', [1,2,3,5], 2); }
+function getRangeP(){ return getChecked('rangeP', [0,1,2,3,5], 0); }
+function getRangeOrder(){ const r = document.querySelector('input[name="orderSel"]:checked'); return r && (r.value==='desc' || r.value==='rand' || r.value==='year') ? r.value : 'asc'; }
+function syncTopP(){ const n = getTopP(); document.querySelectorAll('.topPn').forEach(e => { e.textContent = n; }); }
+function initOrderUI(){
+  const bind = (name, key, after) => {
+    const radios = document.querySelectorAll('input[name="'+name+'"]');
+    try{ const saved = localStorage.getItem(key); radios.forEach(r => { if(r.value === saved) r.checked = true; }); }catch(e){}
+    radios.forEach(r => { r.onchange = () => { try{ const c = document.querySelector('input[name="'+name+'"]:checked'); localStorage.setItem(key, c.value); }catch(e){} if(after) after(); }; });
+  };
+  bind('topP', LS_TOPP, syncTopP); bind('orderSel', LS_ORDER); bind('rangeP', LS_RANGEP);
+  syncTopP();
+}
+function scrollToStart(){ const e = document.getElementById('u-start'); if(e) e.scrollIntoView({block:'start'}); }
+/* 首頁最上面的三個按鈕：整個題庫的歷屆試題（不受下方範圍、難易度條件影響；改編練習不在內），每回篇數由學生選，作答方式固定是單題 */
+function startOrdered(mode){
+  if(!ITEMS.length || !HIST_SET.size) return;   // 題目還在載入
   testMode = document.getElementById('testModeToggle').checked;
   clearSetLabel();
-  singleQueue = buildQueue(()=>true).slice(0,10);
-  if(singleQueue.length===0) return;
+  const n = getTopP();
+  const pool = ITEMS.filter(it => HIST_SET.has(it.id));
+  const plan = planRound(pool, n, mode, true, false);
+  if(!plan.items.length) return;
+  singleQueue = plan.items;
   singleIdx = 0;
+  beginRound({mode:mode, nP:n, all:plan.all, pids:plan.pids, noRate:plan.noRate, label:'歷屆試題', pool:() => ITEMS.filter(it => HIST_SET.has(it.id)), next:() => startOrdered(mode), full:false});
+  setRoundLabel(mode, plan);
   showScreen('single');
   renderSingle();
+}
+/* 結果畫面：先看分數，再看這一回每一篇的難易度，最後是「還剩多少」 */
+function passRangeText(pid){
+  const p = PASSAGES[pid] || {};
+  let lo = 999, hi = 0; ITEMS.forEach(it => { if(it.passageId === pid){ lo = Math.min(lo, it.blankNum||0); hi = Math.max(hi, it.blankNum||0); } });
+  return hi ? ' 第 ' + lo + '–' + hi + ' 題' : '';
+}
+function showRoundResult(){
+  const c = rctx, st = rstats || {n:0, c:0, w:0, byP:{}};
+  document.getElementById('roundScore').innerHTML = st.c + '<span>／' + st.n + '</span>';
+  document.getElementById('roundSub').textContent = orderName(c.mode) + (c.all ? '' : ' ' + c.pids.length + ' 篇') + (st.n ? ' · 你的答對率 ' + Math.round(st.c / st.n * 100) + '%' : '');
+  document.getElementById('roundList').innerHTML = c.pids.map(pid => {
+    const p = PASSAGES[pid] || {}, m = PASS_META[pid] || {}, b = st.byP[pid] || {n:0, c:0};
+    let rate = '沒有官方答對率';
+    if(m.rate != null){
+      const low = ITEMS.filter(it => it.passageId === pid && typeof it.accuracyRate === 'number' && it.accuracyRate <= 25).length;
+      const part = b.n && b.n < m.n ? '整篇' : '';   // 只練了這篇的部分空格時，標明全體平均是整篇的
+      rate = part + '全體考生平均答對率 ' + m.rate.toFixed(1) + '%' + (low ? '（整篇有 ' + low + ' 題在 25% 以下）' : '');
+    }
+    const mine = b.n ? '你答對 ' + b.c + '／' + b.n + '（' + Math.round(b.c / b.n * 100) + '%）' : '你答對 0／0';
+    return '<li><span class="rl-main">' + escapeHtml(yShow(m.year || p.year || '') + passRangeText(pid)) + '</span><span class="rl-sub">' + mine + ' · ' + rate + '</span></li>';
+  }).join('');
+  const pool = c.pool(), done = doneIdMap(), byP = {};
+  pool.forEach(it => { (byP[it.passageId] = byP[it.passageId] || []).push(it); });
+  const P = Object.keys(byP).length, D = Object.keys(byP).filter(p => byP[p].every(it => done[it.id])).length;
+  const lines = [];
+  lines.push(c.label + '共 ' + P + ' 篇，你已做完 ' + D + ' 篇。' + ((D === P && c.mode !== 'rand' && !c.all) ? '都做完了；再按「接著練下一回」，會再練一輪。' : ''));
+  if(c.mode !== 'rand' && c.mode !== 'year' && c.noRate) lines.push('這一回有 ' + c.noRate + ' 篇沒有官方答對率，所以排在最後。');
+  if(testMode) lines.push('這一回是測試模式，沒有計入學習歷程與錯題本。');
+  else if(st.w) lines.push('這一回答錯的 ' + st.w + ' 題已放進錯題本，隨時可複習。');
+  document.getElementById('roundProg').textContent = lines.join('\n');
+  const nb = document.getElementById('roundNextBtn');
+  if(c.next && !c.all){ nb.style.display = 'block'; nb.textContent = c.mode === 'rand' ? '再練一回（隨機）' : '接著練下一回（' + orderName(c.mode) + '）'; }
+  else nb.style.display = 'none';
+  showScreen('round');
+  try{ window.scrollTo(0, 0); }catch(e){}
 }
 
 function startWrongReview(){
@@ -1610,16 +1886,36 @@ function clearWrongSheet(){ const b = document.getElementById('printSheet'); if(
 function printWrongPassages(){ if(buildWrongSheet()) safePrint(); }
 window.addEventListener('afterprint', clearWrongSheet);
 
-function showScreen(id){
+let skipPop = false;
+try{ history.scrollRestoration = 'manual'; }catch(e){}
+function showScreen(id, fromPop){
   clearWrongSheet();
+  if(!fromPop){
+    try{
+      if(id === 'home'){ if(history.state && history.state.quiz){ skipPop = true; history.back(); } }
+      else if(history.state && history.state.quiz) history.replaceState({quiz:1}, '');
+      else history.pushState({quiz:1}, '');
+    }catch(e){}
+  }
+  document.body.classList.toggle('inQuiz', id !== 'home');   // 作答與結果畫面不顯示「↑ 單元列」浮動鈕
+  if(id !== 'home' && !fromPop){ try{ window.scrollTo(0, 0); }catch(e){} }
+  document.getElementById('round').style.display = id==='round' ? 'block' : 'none';
   document.getElementById('home').style.display = id==='home' ? 'block' : 'none';
   document.getElementById('single').style.display = id==='single' ? 'block' : 'none';
   document.getElementById('full').style.display = id==='full' ? 'block' : 'none';
   document.getElementById('history').style.display = id==='history' ? 'block' : 'none';
 }
-function backHome(){ showScreen('home'); refreshAvail(); refreshWrongCount(); refreshHomeStats(); scrMountStrip(); renderProgress(); }
+function backHome(fromPop){ showScreen('home', fromPop===true); rctx = null; rstats = null; refreshAvail(); refreshWrongCount(); refreshHomeStats(); scrMountStrip(); renderProgress(); try{ scrollToStart(); }catch(e){} }
+/* 手機返回鍵：在做題或結果畫面時，回到首頁，而不是直接離開這一頁 */
+window.addEventListener('popstate', function(){
+  if(skipPop){ skipPop = false; try{ scrollToStart(); }catch(e){} return; }
+  const home = document.getElementById('home');
+  if(home && home.style.display !== 'none') return;
+  backHome(true);
+});
 /* 完成度：單題模式作答就算做過；整篇模式按「交卷」才算整篇的題目都做過；測試模式不留紀錄 */
 function renderProgress(){
+  try{ const byP = {}; ITEMS.forEach(it => { if(HIST_SET.has(it.id)) (byP[it.passageId] = byP[it.passageId] || []).push(it); }); const dm = doneIdMap(), ks = Object.keys(byP), D = ks.filter(k => byP[k].every(it => dm[it.id])).length; document.querySelectorAll('.histP').forEach(e => { e.textContent = ks.length; }); const pp = document.getElementById('passProg'); if(pp && ks.length) pp.textContent = '已做完 ' + D + '／' + ks.length + ' 篇。'; }catch(e){}
   try{ if(window.SCProgress) SCProgress.mountBar(document.getElementById('progressHost'), 'zhikao-cloze', ITEMS.map(x => x.id)); }catch(e){}
 }
 
@@ -1734,16 +2030,23 @@ function renderSingle(){
   document.getElementById('singleDiscBox').classList.remove('show');
   document.getElementById('singleDiscBox').innerHTML = '';
   document.getElementById('singleNextBtn').style.display = 'none';
+  document.getElementById('singleNextBtn').textContent = (rctx && singleIdx === singleQueue.length-1) ? '看結果 →' : '下一題 →';
+  { const ob = document.getElementById('singleOptions'); ob.classList.add('wait'); setTimeout(() => ob.classList.remove('wait'), 520); }
+  window._shownAt = Date.now();   // 剛顯示的 0.5 秒內不收選項點擊：連按兩下開始鍵時，第二下不會變成替學生作答
   document.getElementById('singleTranslation').classList.remove('show');
   document.getElementById('viewFullLinkText').textContent = '看不懂嗎？點這裡看上下文';
+  { const lb = document.getElementById('viewFullLink'); if(lb) lb.style.display = ''; }
   _fullViewExpanded = false;
 }
 
 function answerSingle(letter){
   if(singleAnswered) return;
+  if(Date.now() - (window._shownAt || 0) < 500) return;
   singleAnswered = true;
   const it = singleQueue[singleIdx];
   const correct = letter === it.answer;
+  noteAnswer(it, correct);
+  if(!testMode) memDone[it.id] = 1; else memTest[it.id] = 1;
   document.querySelectorAll('#singleOptions .opt').forEach(el=>{
     el.classList.add('locked');
     if(el.dataset.letter === it.answer) el.classList.add('correct');
@@ -1860,6 +2163,21 @@ function updateTranslationBox(){
   const passage = PASSAGES[it.passageId];
   const box = document.getElementById('singleTranslation');
   const linkText = document.getElementById('viewFullLinkText');
+  const linkBtn = document.getElementById('viewFullLink');
+  // 這一回同一篇還有空格沒寫：答完一格先不放整篇中譯與全文解答，免得洩漏後面的答案
+  let rest = 0, restQ = 0;
+  box.classList.remove('nozh');
+  if(singleAnswered){
+    const dm = doneIdMap(), later = new Set(singleQueue.slice(singleIdx+1).map(x => x.id));
+    ITEMS.forEach(x => { if(x.passageId === it.passageId && x.id !== it.id && (later.has(x.id) || !dm[x.id])){ rest++; if(later.has(x.id)) restQ++; } });
+  }
+  if(rest){
+    _fullViewExpanded = false;
+    box.innerHTML = '<span style="color:var(--ink-soft);">這一篇還有 ' + rest + ' 格沒作答，中譯和全文解答先收起來，' + (restQ === rest ? '答完最後一格就會出現。' : '等其他空格都做過就會出現。') + '</span>';
+    box.classList.add('show', 'nozh'); if(linkBtn) linkBtn.style.display = 'none';
+    return;
+  }
+  if(linkBtn) linkBtn.style.display = '';
   const zhHtml = passage.zh ? escapeHtml(passage.zh) : '（本篇尚無中譯）';
 
   if(_fullViewExpanded){
@@ -1875,13 +2193,14 @@ function updateTranslationBox(){
       fullHtml = renderPassageHTML(passage.text, allItems.map(x=>x.blankNum), it.blankNum, null);
       linkText.textContent = '收合上下文';
     }
-    box.innerHTML = fullHtml + '<div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--rule);">'+zhHtml+'</div>';
+    box.innerHTML = fullHtml + (singleAnswered ? '<div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--rule);">'+zhHtml+'</div>' : '');
   } else {
-    box.innerHTML = zhHtml;
+    box.innerHTML = singleAnswered ? zhHtml : '';
     linkText.textContent = singleAnswered
       ? '查看全文與所有解答'
       : '看不懂嗎？點這裡看上下文';
   }
+  if(!singleAnswered) box.classList.add('nozh');
   box.classList.add('show');
 }
 function toggleFullPassageView(){
@@ -1893,6 +2212,7 @@ function nextSingle(){
   singleIdx++;
   if(singleIdx >= singleQueue.length){
     document.getElementById('singleProgressFill').style.width = '100%';
+    if(rctx){ showRoundResult(); return; }
     alert('本輪練習完成！共 '+singleQueue.length+' 題。');
     backHome();
     return;
@@ -1905,8 +2225,12 @@ let fullPassageIds = [];
 let fullIdx = 0;
 let fullGraded = false;
 
-function startFullMode(filterFn){
+function startFullMode(filterFn, pids, ctx){
   clearSetLabel();
+  if(pids){
+    // 依出題順序挑好的文章（由首頁範圍卡傳進來）
+    fullPassageIds = pids.slice();
+  } else {
   const validItems = ITEMS.filter(filterFn);
   fullPassageIds = Array.from(new Set(validItems.map(it=>it.passageId)));
   if(fullPassageIds.length===0){ alert('這個篩選條件下沒有題目'); return; }
@@ -1920,6 +2244,8 @@ function startFullMode(filterFn){
     //DIFFTAG-E
     return (firstItem[a].blankNum||0) - (firstItem[b].blankNum||0);
   });
+  }
+  if(ctx) beginRound(ctx);
   fullIdx = 0;
   showScreen('full');
   renderFull();
@@ -1993,7 +2319,7 @@ function renderFull(){
   scrSaveFull(pid, passage);
   const items = ITEMS.filter(it => it.passageId===pid).sort((a,b)=>a.blankNum-b.blankNum);
 
-  document.getElementById('fullProgress').textContent = (fullIdx+1)+' / '+fullPassageIds.length;
+  document.getElementById('fullProgress').textContent = (rctx && rctx.tag ? rctx.tag + ' · ' : '') + (fullIdx+1)+' / '+fullPassageIds.length;
   document.getElementById('fullWrongBadge').innerHTML = testMode ? '<span style="color:var(--gold);">● 測試模式中</span>' : '';
   document.getElementById('fullProgressFill').style.width = (fullIdx/fullPassageIds.length*100)+'%';
   document.getElementById('fullYearTag').textContent = yShow(items.length ? items[0].year : passage.year);
@@ -2017,12 +2343,15 @@ function renderFull(){
   document.getElementById('fullTranslation').innerHTML = '';
   document.getElementById('fullSubmitBtn').style.display = '';
   document.getElementById('fullNextBtn').style.display = 'none';
+  document.getElementById('fullNextBtn').textContent = (rctx && fullIdx === fullPassageIds.length-1) ? '看結果 →' : '下一篇 →';
   window._fullCurrentItems = items;
 }
 
 function gradeFull(){
   if(fullGraded) return;
   const items = window._fullCurrentItems;
+  const empty = items.filter(x => { const e = document.getElementById('fsel_'+x.id); return e && !e.value; }).length;
+  if(empty && !confirm('還有 ' + empty + ' 格沒有選，確定要送出批改嗎？沒選的空格會算答錯。')) return;
   let correctCount = 0;
   let reviewHtml = '';
   items.forEach(it=>{
@@ -2032,6 +2361,7 @@ function gradeFull(){
     if(isCorrect){ correctCount++; if(!testMode) removeWrong(it.id); }
     else{ if(!testMode) addWrong(it.id); }
     if(!testMode) addHistoryEntry(it, isCorrect);
+    noteAnswer(it, isCorrect);
     sel.classList.add('graded', isCorrect ? 'correct' : 'wrong');
     sel.disabled = true;
     const accHtml = (typeof it.accuracyRate === 'number')
@@ -2051,8 +2381,9 @@ function gradeFull(){
       <span>${isCorrect ? '✓ 正確' : '✕ 正解 '+it.answer+'（'+escapeHtml(it.options[it.answer])+'）'}<span class="fcat">${escapeHtml(it.category)}</span>${spanHtml}${accHtml}${noteHtml}${discHtml}</span>
     </div>`;
   });
+  items.forEach(x=>{ const e=document.getElementById('fsel_'+x.id); if(e && e.value){ if(testMode) memTest[x.id] = 1; else memDone[x.id] = 1; } });
   if(!testMode){ try{ if(window.SCProgress) SCProgress.markMany('zhikao-cloze', items.filter(x=>{ const e=document.getElementById('fsel_'+x.id); return e && e.value; }).map(x=>x.id)); }catch(e){} }
-  document.getElementById('fullScore').textContent = correctCount+' / '+items.length;
+  document.getElementById('fullScore').textContent = correctCount+'／'+items.length;
   document.getElementById('fullReviewList').innerHTML = reviewHtml;
   try{ if(window.IDIOMLINK) IDIOMLINK.run([document.getElementById('fullReviewList')]); }catch(e){}
   const passage = PASSAGES[items[0] ? items[0].passageId : ''];
@@ -2063,20 +2394,25 @@ function gradeFull(){
   fullGraded = true;
   document.getElementById('full').classList.add('isGraded');
   renderOutlineBox();
+  try{ document.getElementById('fullScore').scrollIntoView({block:'center'}); }catch(e){}
 }
 
 function nextFullPassage(){
   fullIdx++;
   if(fullIdx >= fullPassageIds.length){
     document.getElementById('fullProgressFill').style.width = '100%';
+    if(rctx){ showRoundResult(); return; }
     alert('本輪練習完成！共 '+fullPassageIds.length+' 篇文章。');
     backHome();
     return;
   }
   renderFull();
+  window.scrollTo(0,0);
 }
 
 init();
+/* 做題中重新整理後，瀏覽紀錄還標著做題、畫面卻在首頁：清掉那一筆，返回鍵才不會第一次沒反應 */
+try{ var hh0 = document.getElementById('home'); if(history.state && history.state.quiz && hh0 && hh0.style.display !== 'none'){ skipPop = true; history.back(); } }catch(e){}
 </script>
 <a class="toBar" id="toBar" href="#unitbar" hidden>↑ 單元列</a>
 <script>
