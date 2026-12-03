@@ -589,7 +589,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
     <div class="card" id="u-start">
       <p class="home-lead">今天，先練一回。</p>
       <p class="home-desc" style="margin-bottom:10px;">不用設定，按下去就開始：文章由易到難，<span style="white-space:nowrap;">下一回</span>接著上一回出。</p>
-      <details class="ord-more"><summary>怎麼排順序？</summary><div>這裡只出歷屆試題。文章依<b>大考中心公布的全體考生答對率</b>由易到難排序（一篇的難易度，是這一篇各題答對率的平均）；沒有官方答對率的文章（補考、補救考試與參考試卷）排在最後，排在最後不代表比較難，只是沒有數據可以排。每篇有 5 到 8 個空格。</div></details>
+      <details class="ord-more"><summary>怎麼排順序？</summary><div>這裡只出歷屆試題。文章依<b>大考中心公布的全體考生答對率</b>由易到難排序（一篇的難易度，是這一篇各題答對率的平均）；沒有官方答對率的文章（補考、補救考試與參考試卷）列在最後，列在最後不代表比較難，只是沒有數據可以排。每篇有 5 到 8 個空格。</div></details>
       <p class="home-desc" style="margin:0 0 10px;">歷屆試題共 <b class="histP">61</b> 篇，已由易到難排好。</p>
       <div class="ord-field">
         <label id="topPLab">一回練幾篇？</label>
@@ -931,7 +931,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
           <label class="seg-opt"><input type="radio" name="rangeP" value="0" checked><span>全部</span></label>
         </div>
       </div>
-      <details class="ord-more" id="orderNote"><summary>這幾種順序怎麼排？</summary><div><p style="margin:6px 0 0;"><b>由易到難</b>：以一篇文章為單位，先算出這一篇各題全體考生答對率的平均，再從平均最高的文章開始出；<b>由難到易</b>則反過來。兩種順序遇到平均答對率相同的文章，都是年度較新的排前面。</p><p style="margin:6px 0 0;"><b>依年份</b>：新的年度在前；同一年先出正式考試，再出補考或補救考試，參考試卷依施測年度排入，各卷內照題號順序。</p><p style="margin:6px 0 0;"><b>隨機</b>：從符合條件的文章裡任意抽，做過的文章也可能再出現；單題模式下，抽到的文章的空格會打散出題。</p><p style="margin:6px 0 0;"><b>共同的規則</b>：由易到難、由難到易、依年份這三種順序，都會先出你<b>還沒做完</b>的文章（作答過的空格就算做過，答錯也算），做到一半的文章只出還沒做的空格，所以下一回會接著上一回出；如果整個範圍都做過了，就再練一輪。單題模式下，這三種順序都是一篇一篇接著出，同一篇的空格照題號順序。</p><p style="margin:6px 0 0;"><b>沒有答對率的文章</b>：補考、補救考試與參考試卷沒有官方答對率，排在最後（依年份時不特別挪後）。排在最後不代表比較難，只是沒有數據可以排。答對率是各年當屆考生的結果，不同年度只能大致比較。</p></div></details>
+      <details class="ord-more" id="orderNote"><summary>這幾種順序怎麼排？</summary><div><p style="margin:6px 0 0;"><b>由易到難</b>：以一篇文章為單位，先算出這一篇各題全體考生答對率的平均，再從平均最高的文章開始出；<b>由難到易</b>則反過來。兩種順序遇到平均答對率相同的文章，都是年度較新的排前面。</p><p style="margin:6px 0 0;"><b>依年份</b>：新的年度在前；同一年先出正式考試，再出補考或補救考試，參考試卷依施測年度排入，各卷內照題號順序。</p><p style="margin:6px 0 0;"><b>隨機</b>：從符合條件的文章裡任意抽，做過的文章也可能再出現；單題模式下，抽到的文章的空格會打散出題。</p><p style="margin:6px 0 0;"><b>共同的規則</b>：由易到難、由難到易、依年份這三種順序，都會先出你<b>還沒做完</b>的文章（作答過的空格就算做過，答錯也算），做到一半的文章只出還沒做的空格，所以下一回會接著上一回出；如果整個範圍都做過了，就再練一輪。單題模式下，這三種順序都是一篇一篇接著出，同一篇的空格照題號順序。</p><p style="margin:6px 0 0;"><b>沒有答對率的文章</b>：補考、補救考試與參考試卷沒有官方答對率，列在最後（依年份時不特別挪後）。列在最後不代表比較難，只是沒有數據可以排。答對率是各年當屆考生的結果，不同年度只能大致比較。</p></div></details>
 
       <label style="display:flex; align-items:center; gap:8px; margin-top:16px; font-size:13px; color:var(--ink-soft); cursor:pointer; font-family:'IBM Plex Mono','Noto Sans TC',monospace;">
         <input type="checkbox" id="testModeToggle" style="width:16px; height:16px; cursor:pointer;">
@@ -1651,7 +1651,7 @@ function startSession(){
 
 /* 出題順序（2026-12-03）
    以「一篇」為單位：難易度＝這一篇各題全體考生答對率的平均（同一篇的題目，答對率不是全有就是全無）。
-   由易到難＝平均高的在前；同分時年度新的在前；沒有官方答對率的篇章排在最後（年度新→舊）。
+   由易到難＝平均高的在前；同分時年度新的在前；沒有官方答對率的篇章列在最後（年度新→舊）。
    優先出還沒做過的文章；範圍內都做過了，就再練一輪。做過的紀錄用站上共用的 SCProgress；
    瀏覽器擋住儲存時，另外記在記憶體裡，同一次使用中下一回仍會接著往下走。 */
 const LS_ORDER = 'zcClozeOrder', LS_TOPP = 'zcClozeTopP', LS_RANGEP = 'zcClozeRangeP', LS_LAP = 'zcClozeLap';
@@ -1819,7 +1819,7 @@ function showRoundResult(){
   const P = Object.keys(byP).length, D = Object.keys(byP).filter(p => byP[p].every(it => done[it.id])).length;
   const lines = [];
   lines.push(c.label + '共 ' + P + ' 篇，你已做完 ' + D + ' 篇。' + ((D === P && c.mode !== 'rand' && !c.all) ? '都做完了；再按「接著練下一回」，會再練一輪。' : ''));
-  if(c.mode !== 'rand' && c.mode !== 'year' && c.noRate) lines.push('這一回有 ' + c.noRate + ' 篇沒有官方答對率，所以排在最後。');
+  if(c.mode !== 'rand' && c.mode !== 'year' && c.noRate) lines.push('這一回有 ' + c.noRate + ' 篇沒有官方答對率，所以列在最後。');
   if(testMode) lines.push('這一回是測試模式，沒有計入學習歷程與錯題本。');
   else if(st.w) lines.push('這一回答錯的 ' + st.w + ' 題已放進錯題本，隨時可複習。');
   document.getElementById('roundProg').textContent = lines.join('\n');
