@@ -584,7 +584,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
 
   <!-- HOME -->
   <div id="home">
-  <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../JCEE-vocab-questions/howto.html">怎麼使用這個題庫</a><a href="../JCEE-vocab-questions/find.html">找功能</a></div><div class="ubrow"><span class="ublab">同一題庫</span><a href="y/">歷屆詳解總覽</a><a href="hard/">歷屆最難的 15 題</a><a href="map/">題目地圖</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-topic">篩選文章主題</a><a href="#catFilterSection">篩選文法點</a><a href="#u-year">篩選年份</a></div><div class="ubnote">支援深色模式（夜間模式），會自動配合手機或電腦的外觀設定。</div></nav>
+  <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../JCEE-vocab-questions/howto.html">怎麼使用這個題庫</a><a href="../JCEE-vocab-questions/find.html">找功能</a></div><div class="ubrow"><span class="ublab">同一題庫</span><a href="y/">歷屆詳解總覽</a><a href="hard/">歷屆最難的 15 題</a><a href="map/">題目地圖</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-topic">篩選文章主題</a><a href="#catFilterSection">篩選文法點</a><a href="#u-span">篩選線索範圍</a><a href="#u-year">篩選年份</a></div><div class="ubnote">支援深色模式（夜間模式），會自動配合手機或電腦的外觀設定。</div></nav>
     <div data-start-here></div>
     <div class="card" id="u-start">
       <p class="home-lead">今天，先練一回。</p>
@@ -900,6 +900,12 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
         <div class="cat-tools"><a onclick="toggleAllCats(true)">全選</a><a onclick="toggleAllCats(false)">全不選</a></div>
       </div>
 
+      <div id="spanFilterSection">
+        <div class="sec-title" id="u-span">篩選線索範圍<span class="diff-hint">（選填，可複選）</span></div>
+        <div class="cat-grid" id="spanGrid"></div>
+        <div class="diff-note">勾選後，作答前就先知道線索大概在哪裡。想照考試的方式練習，可以不勾。線索範圍由本題庫依題目內容判定，大考中心沒有公布這項分類。</div>
+      </div>
+
       <div class="sec-title" id="u-year">篩選年份</div>
       <div class="cat-grid" id="yearGrid"></div>
       <div class="cat-tools"><a onclick="toggleAllYears(true)">全選</a><a onclick="toggleAllYears(false)">全不選</a></div>
@@ -1165,6 +1171,7 @@ async function init(){
   buildYearChips();
   buildTopicChips();
   buildDiffChips();
+  buildSpanChips();
   refreshWrongCount();
   refreshHomeStats();
   fillSpanStats();
@@ -1305,7 +1312,8 @@ function refreshAvail(){
   const catOkI = it => full || selectedCats.size === 0 || selectedCats.has(it.category);
   const yearOkI = it => selectedYears.size === 0 || selectedYears.has(it.year);
   const diffOkI = it => diffMatch(it);
-  const base = it => catOkI(it) && yearOkI(it) && diffOkI(it);
+  const spanOkI = it => full || spanMatch(it);
+  const base = it => catOkI(it) && yearOkI(it) && diffOkI(it) && spanOkI(it);
   const cancelled = [];
   const labelOf = el => el.textContent.replace(/\s*\(\d+(?: 篇)?\)\s*$/, '').trim();
   const setState = (el, av, set, key) => {
@@ -1320,18 +1328,24 @@ function refreshAvail(){
     let changed = false;
     document.querySelectorAll('#yearGrid .cat-chip').forEach(el => {
       const y = el.dataset.year;
-      changed = setState(el, ITEMS.some(it => it.year === y && catOkI(it) && diffOkI(it) && topicOk(it)), selectedYears, y) || changed;
+      changed = setState(el, ITEMS.some(it => it.year === y && catOkI(it) && diffOkI(it) && spanOkI(it) && topicOk(it)), selectedYears, y) || changed;
     });
     if(!full){
       document.querySelectorAll('#catGrid .cat-chip').forEach(el => {
         const c = el.dataset.cat;
-        changed = setState(el, ITEMS.some(it => it.category === c && yearOkI(it) && diffOkI(it) && topicOk(it)), selectedCats, c) || changed;
+        changed = setState(el, ITEMS.some(it => it.category === c && yearOkI(it) && diffOkI(it) && spanOkI(it) && topicOk(it)), selectedCats, c) || changed;
       });
     }
     document.querySelectorAll('#diffGrid .cat-chip').forEach(el => {
       const d = el.dataset.diff;
-      changed = setState(el, ITEMS.some(it => (d === 'special' ? isSpecial(it) : getDiffTier(it) === d) && catOkI(it) && yearOkI(it) && topicOk(it)), selectedDiffs, d) || changed;
+      changed = setState(el, ITEMS.some(it => (d === 'special' ? isSpecial(it) : getDiffTier(it) === d) && catOkI(it) && yearOkI(it) && spanOkI(it) && topicOk(it)), selectedDiffs, d) || changed;
     });
+    if(!full){
+      document.querySelectorAll('#spanGrid .cat-chip').forEach(el => {
+        const sp = el.dataset.span;
+        changed = setState(el, ITEMS.some(it => it.contextSpan === sp && catOkI(it) && yearOkI(it) && diffOkI(it) && topicOk(it)), selectedSpans, sp) || changed;
+      });
+    }
     document.querySelectorAll('#topicGrid .cat-chip').forEach(el => {
       const t = el.dataset.topic;
       const has = it => base(it) && (!twOnly || passageOf(it).tw) && itemTopics(it).includes(t);
@@ -1478,6 +1492,28 @@ function getDiffTier(it){
   return 'easy';
 }
 let selectedDiffs = new Set();
+/* 線索範圍篩選：照題目的 contextSpan（句內／跨句／篇章）。與難易度一樣放進各篩選的連動與開始練習的條件；
+   全文模式本來就顯示整篇所有空格，這一區和文法點一樣只在單題模式出現。指考沒有篇章題，沒有題目的選項不顯示。 */
+const SPAN_ORDER = ['句內','跨句','篇章'];
+const SPAN_LABEL = {'句內':'句內：看空格所在的句子','跨句':'跨句：還要看前後句','篇章':'篇章：要讀懂整段的走向'};
+let selectedSpans = new Set();
+function spanMatch(it){ return selectedSpans.size === 0 || selectedSpans.has(it.contextSpan); }
+function buildSpanChips(){
+  const counts = {};
+  ITEMS.forEach(it => { if(it.contextSpan) counts[it.contextSpan] = (counts[it.contextSpan]||0) + 1; });
+  const grid = document.getElementById('spanGrid');
+  selectedSpans = new Set();
+  grid.innerHTML = SPAN_ORDER.filter(t => counts[t]).map(t =>
+    `<div class="cat-chip" data-span="${t}" onclick="toggleSpan(this)">${SPAN_LABEL[t]} <span class="chip-count">(${counts[t]})</span></div>`
+  ).join('');
+}
+function toggleSpan(el){
+  if(el.classList.contains('disabled')) return;
+  const t = el.dataset.span;
+  if(selectedSpans.has(t)){ selectedSpans.delete(t); el.classList.remove('on'); }
+  else{ selectedSpans.add(t); el.classList.add('on'); }
+  refreshAvail();
+}
 function buildDiffChips(){
   const labels = {hard:'難（25% 以下）', mid:'中（26–75%）', easy:'易（76% 以上）', special:'特殊（高分組反而答得差）'};
   const counts = {hard:0, mid:0, easy:0, special:0};
@@ -1501,10 +1537,13 @@ function selectMode(m){
   document.getElementById('modeCardSingle').classList.toggle('active', m==='single');
   document.getElementById('modeCardFull').classList.toggle('active', m==='full');
   const catSection = document.getElementById('catFilterSection');
+  const spanSection = document.getElementById('spanFilterSection');
   if(m === 'full'){
     catSection.style.display = 'none';
+    if(spanSection) spanSection.style.display = 'none';
   } else {
     catSection.style.display = '';
+    if(spanSection) spanSection.style.display = '';
   }
   refreshAvail();
 }
@@ -1628,9 +1667,9 @@ function startSession(){
   const yearOk = it => selectedYears.size===0 || selectedYears.has(it.year);
   const mode = getRangeOrder(), nP = getRangeP();
   if(currentMode === 'single'){
-    const filterFn = it => catOk(it) && yearOk(it) && diffOk(it) && topicOk(it);
+    const filterFn = it => catOk(it) && yearOk(it) && diffOk(it) && spanMatch(it) && topicOk(it);
     const pool = ITEMS.filter(filterFn);
-    if(pool.length===0){ alert('這個篩選條件下沒有題目（難易度篩選可能跟其他條件沒有交集）'); return; }
+    if(pool.length===0){ alert('這個篩選條件下沒有題目（難易度或線索範圍篩選可能跟其他條件沒有交集）'); return; }
     clearSetLabel();
     const plan = planRound(pool, nP, mode, true, false);
     singleQueue = plan.items;
