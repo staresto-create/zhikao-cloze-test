@@ -493,6 +493,8 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 @media print{body::after{content:"指考克漏字文法＆轉折詞\A staresto-create.github.io/zhikao-cloze-test\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
 .cc-note{font-size:12px;line-height:1.8;color:#8a8278;margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
+<script>window.__htManual=true;</script>
+<script src="hl-target.js"></script>
 <script src="https://staresto-create.github.io/JCEE-vocab-questions/speaker.js"></script>
 <script src="https://staresto-create.github.io/JCEE-vocab-questions/kk.js"></script>
 <script>
@@ -1647,6 +1649,7 @@ function startFromFullHash(){
   if(i < 0) return false;
   fullIdx = i;
   renderFull();
+  if(window.htApply) window.htApply(document);   // 連結帶 ?hl=詞 時，在全文裡標黃底
   return true;
 }
 
@@ -1928,6 +1931,7 @@ window.addEventListener('afterprint', clearWrongSheet);
 let skipPop = false;
 try{ history.scrollRestoration = 'manual'; }catch(e){}
 function showScreen(id, fromPop){
+  { var hb=document.querySelector('.ht-bar'); if(hb) hb.remove(); }   // 換頁時收起黃底提示列
   clearWrongSheet();
   if(!fromPop){
     try{
@@ -2352,6 +2356,7 @@ function renderMarkedPlain(text){
 }
 
 function renderFull(){
+  { var hb=document.querySelector('.ht-bar'); if(hb) hb.remove(); }   // 換頁時收起黃底提示列
   fullGraded = false;
   const pid = fullPassageIds[fullIdx];
   const passage = PASSAGES[pid];
