@@ -35,7 +35,7 @@
     if(count){
       var st=document.createElement('style');
       st.textContent='mark.ht-target{background:#F4D774;color:#221F1A;padding:0 .12em;border-radius:2px;box-shadow:0 0 0 2px #F4D774}'+
-        '.ht-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:.8rem;z-index:2147482000;background:#221F1A;color:#fff;font:14px/1.5 system-ui,"Noto Sans TC","PingFang TC",sans-serif;padding:.35rem .9rem;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.3);max-width:92vw}'+
+        '.ht-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:.8rem;z-index:9000;background:#221F1A;color:#fff;font:14px/1.5 system-ui,"Noto Sans TC","PingFang TC",sans-serif;padding:.35rem .9rem;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.3);max-width:92vw}'+
         '.ht-bar button{font:inherit;margin-left:.6rem;background:none;border:0;color:#F4D774;cursor:pointer;text-decoration:underline}'+
         '@media print{.ht-bar{display:none}mark.ht-target{background:none;box-shadow:none}}';
       document.head.appendChild(st);
