@@ -489,7 +489,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 </style>
 <style id="anti-copy">
 /* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
-@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E6%8C%87%E8%80%83%E5%85%8B%E6%BC%8F%E5%AD%97%E6%96%87%E6%B3%95%EF%BC%86%E8%BD%89%E6%8A%98%E8%A9%9E%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2Fzhikao-cloze-test%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22480%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E6%8C%87%E8%80%83%E5%85%8B%E6%BC%8F%E5%AD%97%E6%96%87%E6%B3%95%EF%BC%86%E8%BD%89%E6%8A%98%E8%A9%9E%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2Fzhikao-cloze-test%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
 @media print{body::after{content:"指考克漏字文法＆轉折詞\A staresto-create.github.io/zhikao-cloze-test\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
 .cc-note{font-size:12px;line-height:1.8;color:#8a8278;margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
@@ -575,6 +575,53 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
   .pwBar{display:none !important;}
 }
 </style>
+<style id="ui-v2">
+@media screen{
+.unitbar .ubrow{gap:8px;}
+.unitbar a,.unitbar .cur{display:inline-flex;align-items:center;min-height:44px;padding:0 9px !important;border-radius:8px;border:1px solid var(--rule);background:var(--paper-card);color:var(--ink);font-size:14px;}
+body details.sh{background:var(--paper-card);border:1.5px solid var(--sage);}
+body details.sh>summary{background:var(--paper-card);color:var(--ink);}
+body details.sh .sh-sub{color:var(--ink-soft);font-size:14px;}
+body details.sh .sh-tag{border:1px solid var(--sage);color:var(--sage);background:var(--paper-card);font-size:14px;}
+body details.sh>summary::after{border-color:var(--sage);min-height:44px;}
+#u-start{box-shadow:none;}
+#u-start .big-btn{background:var(--crimson);border-color:var(--crimson);color:var(--paper-card);}
+@media (max-width:600px){.unitbar{margin-bottom:12px;}#u-start{padding-top:20px;}}
+@media (max-width:374px){.unitbar .ubrow{gap:6px;}.unitbar a,.unitbar .cur{padding:0 6px !important;}#u-start .big-btn{padding-left:6px;padding-right:6px;}}
+@media (max-width:359px){#u-start .big-btn{font-size:18px;letter-spacing:.02em;}}
+.map-entry{border:1px solid var(--rule);background:var(--paper-card);}
+.ui-more{margin:0 0 4px;}
+.ui-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:14px;color:var(--link-crimson);}
+}
+@media print{.ui-more>summary{display:none !important;}.ui-more::details-content{display:block;content-visibility:visible;height:auto;}}
+@media screen{
+.unitbar .ubrow a,.unitbar .ubrow .cur{border-radius:8px;}
+#u-start .big-btn{box-shadow:none;font-size:18px;letter-spacing:.02em;padding-left:6px;padding-right:6px;}
+#u-start .ghost-btn{background:var(--paper-card);color:var(--ink);border:1px solid var(--rule);}
+}
+@media screen{
+#home #u-start .home-desc a[href="#u-range"]{color:var(--link-crimson) !important;}
+body button#u-start.big-btn{background:var(--crimson);border-color:var(--crimson);color:#fff;box-shadow:none;}
+}
+</style>
+<style id="ui-v3">
+@media screen{
+.unitbar{margin-top:14px;}
+.unitbar .ublab{flex:0 0 100%;border:0 !important;padding:0 !important;opacity:1;font-size:13px;color:var(--ink-soft);}
+.unitbar .ubrow + .ubrow{margin-top:14px;}
+.wrap a:where(:not([class]):not([style])){color:var(--link-crimson);}
+#u-start .home-desc a[href="#u-range"]{color:var(--link-crimson) !important;}
+#u-start .ord-more{margin-top:12px;}
+#u-start #passProg{margin:8px 0 0 !important;padding-left:0 !important;}
+#u-start .ghost-btn{border-color:var(--ink) !important;}
+header .sub{text-wrap:balance;}
+}
+@media screen and (max-width:359px){#u-start{padding-left:14px !important;padding-right:14px !important;}#u-start .big-btn{font-size:16px;letter-spacing:0;}}
+</style>
+<style id="ui-v4">
+@media screen{.unitbar a{color:var(--ink) !important;}#u-start .ui-more>summary{color:var(--ink) !important;}}
+@media screen and (max-width:359px){#u-start .ghost-btn{font-size:14px;padding-left:4px;padding-right:4px;}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -586,13 +633,10 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
 
   <!-- HOME -->
   <div id="home">
-  <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../JCEE-vocab-questions/howto.html">怎麼使用這個題庫</a><a href="../JCEE-vocab-questions/find.html">找功能</a></div><div class="ubrow"><span class="ublab">同一題庫</span><a href="y/">歷屆詳解總覽</a><a href="hard/">歷屆最難的 15 題</a><a href="map/">題目地圖</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-topic">篩選文章主題</a><a href="#catFilterSection">篩選文法點</a><a href="#u-span">篩選線索範圍</a><a href="#u-year">篩選年份</a></div><div class="ubnote">支援深色模式（夜間模式），會自動配合手機或電腦的外觀設定。</div></nav>
-    <div data-start-here></div>
+  
     <div class="card" id="u-start">
       <p class="home-lead">今天，先練一回。</p>
       <p class="home-desc" style="margin-bottom:10px;">不用設定，按下去就開始：文章由易到難，<span style="white-space:nowrap;">下一回</span>接著上一回出。</p>
-      <details class="ord-more"><summary>怎麼排順序？</summary><div>這裡只出歷屆試題。文章依<b>大考中心公布的全體考生答對率</b>由易到難排序（一篇的難易度，是這一篇各題答對率的平均）；沒有官方答對率的文章（補考、補救考試與參考試卷）列在最後，列在最後不代表比較難，只是沒有數據可以排。每篇有 5 到 8 個空格。</div></details>
-      <p class="home-desc" style="margin:0 0 10px;">歷屆試題共 <b class="histP">61</b> 篇，已由易到難排好。</p>
       <div class="ord-field">
         <label id="topPLab">一回練幾篇？</label>
         <div class="seg" role="radiogroup" aria-labelledby="topPLab">
@@ -607,11 +651,16 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
         <button class="ghost-btn" onclick="startOrdered('desc')">由難到易（<span class="topPn">2</span> 篇）</button>
         <button class="ghost-btn" onclick="startOrdered('rand')">隨機（<span class="topPn">2</span> 篇）</button>
       </div>
-      <p class="btn-hint">由難到易，從答對率最低的文章開始；隨機，任意抽文章。</p>
+      <p class="btn-hint">由難到易：從平均答對率最低的文章開始。隨機：任意抽文章，空格會打散出題。</p>
+      <details class="ord-more"><summary>「由易到難」怎麼排？</summary><div>這裡只出歷屆試題。文章依<b>大考中心公布的全體考生答對率</b>由易到難排序（一篇的難易度，是這一篇各題答對率的平均）；沒有官方答對率的文章（補考、補救考試與參考試卷）列在最後，列在最後不代表比較難，只是沒有答對率可以排。每篇有 5 到 8 個空格。</div></details>
+      <p class="home-desc" style="margin:0 0 10px;">歷屆試題共 <b class="histP">61</b> 篇，由易到難排好；沒有答對率的文章列在最後。</p>
       <p class="home-desc" style="margin:12px 0 0;"><b>想自己指定年份、文法點、難易度？</b><a href="#u-range" style="color:var(--sage); text-decoration:underline;" onclick="var e=document.getElementById('u-range'); if(e){e.scrollIntoView({behavior:'smooth',block:'start'});} return false;">請到下方「選擇練習模式」設定 ↓</a></p>
       <div id="progressHost" style="margin-top:12px;"></div>
       <p class="home-desc" id="passProg" style="margin:-6px 0 0; padding-left:14px; font-size:13px;"></p>
     </div>
+    <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../JCEE-vocab-questions/howto.html">怎麼使用這個題庫</a><a href="../JCEE-vocab-questions/find.html">找功能</a></div><div class="ubrow"><span class="ublab">同一題庫</span><a href="y/">歷屆詳解總覽</a><a href="hard/">歷屆最難的 15 題</a><a href="map/">題目地圖</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-topic">篩選文章主題</a><a href="#catFilterSection">篩選文法點</a><a href="#u-span">篩選線索範圍</a><a href="#u-year">篩選年份</a></div><div class="ubnote">支援深色模式（夜間模式），會自動配合手機或電腦的外觀設定。</div></nav>
+    <div data-start-here id="start-here"></div>
+    <script>if(/[?&]start=([abcd])(?:&|#|$)/.test(location.search)&&!location.hash)document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){document.getElementById('start-here').scrollIntoView();},0);});</script>
     <p class="home-desc print-note" style="margin:0 0 14px"><b>想用紙本練習？</b>進到題目畫面後，按最上方的「🖨️ 列印成考卷」，印出來就是考卷：空格留白，不含答案、解析和提示。手機和電腦都能印（也可以存成 PDF）。</p>
     <div style="background:var(--tint-sage2); border-left:3px solid var(--sage); border-radius:0; padding:13px 16px; margin-bottom:18px; font-size:13.5px; line-height:1.8; color:var(--ink);">
       克漏字有 <b><span id="statInnerPct">81.6%</span></b> 的線索就在空格所在的那一句裡。要看的是那一句裡的字詞搭配、句型結構與邏輯關係。<br>
@@ -664,11 +713,11 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
       </div>
       <div class="dh-toggle" onclick="toggleHelp(this)">▼ 看詳細說明</div>
       <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--rule); font-size:13px; color:var(--ink); line-height:1.75;">
-        多數失分不是讀不懂文章，是<b style="color:var(--sage);">字詞搭配不夠熟</b>。
+        多數失分不是因為讀不懂文章，是<b style="color:var(--sage);">字詞搭配不夠熟</b>。
       </div>
     </div><div class="info-box">
       <div class="stitle">最常考的考法</div>
-      <div class="ssub">以下列出其中幾個比較常出現的考法，各舉一題為例。這些考法在不同年度反覆出現，也就是說，比起必須留意時事與社會脈動的其他考科，英文考試相對有範圍；把考古題弄懂，對你的考試應該很有幫助。</div>
+      <div class="ssub">以下列出其中幾個比較常出現的考法，各舉一題為例。這些考法在不同年度反覆出現，也就是說，比起必須留意時事與社會脈動的其他考科，英文考試相對有範圍。</div>
       <div class="pt-row"><div style="flex:1;">並列結構：<b>先找對等連接詞</b>，再照抄前面那一個的形態</div><div class="pt-eg">例：93 年第 17 題</div></div>
       <div class="pt-row"><div style="flex:1;">分詞當形容詞：<b>看名詞與動作的關係</b>是主動還是被動</div><div class="pt-eg">例：91 年第 26 題</div></div>
       <div class="pt-row"><div style="flex:1;">關係副詞 <b>where 不只指地點</b>，也能引導抽象的情況</div><div class="pt-eg">例：91 年第 19 題</div></div>
@@ -870,7 +919,8 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
       <div class="dh-toggle" onclick="toggleHelp(this)">▼ 看詳細說明</div><!--DIFFTAG-E-->
     </div>
     <div class="card">
-      <div class="home-lead" id="u-range">選擇練習模式</div>
+      <div id="pick">
+<div class="home-lead" id="u-range">選擇練習模式</div>
       <div class="home-desc">克漏字的每一題都附有整篇文章，單題模式和全文模式都會顯示完整段落。</div>
       <div class="mode-grid">
         <div class="mode-card active" id="modeCardSingle" onclick="selectMode('single')">
@@ -939,7 +989,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
           <label class="seg-opt"><input type="radio" name="rangeP" value="0" checked><span>全部</span></label>
         </div>
       </div>
-      <details class="ord-more" id="orderNote"><summary>這幾種順序怎麼排？</summary><div><p style="margin:6px 0 0;"><b>由易到難</b>：以一篇文章為單位，先算出這一篇各題全體考生答對率的平均，再從平均最高的文章開始出；<b>由難到易</b>則反過來。兩種順序遇到平均答對率相同的文章，都是年度較新的排前面。</p><p style="margin:6px 0 0;"><b>依年份</b>：新的年度在前；同一年先出正式考試，再出補考或補救考試，參考試卷依施測年度排入，各卷內照題號順序。</p><p style="margin:6px 0 0;"><b>隨機</b>：從符合條件的文章裡任意抽，做過的文章也可能再出現；單題模式下，抽到的文章的空格會打散出題。</p><p style="margin:6px 0 0;"><b>共同的規則</b>：由易到難、由難到易、依年份這三種順序，都會先出你<b>還沒做完</b>的文章（作答過的空格就算做過，答錯也算），做到一半的文章只出還沒做的空格，所以下一回會接著上一回出；如果整個範圍都做過了，就再練一輪。單題模式下，這三種順序都是一篇一篇接著出，同一篇的空格照題號順序。</p><p style="margin:6px 0 0;"><b>沒有答對率的文章</b>：補考、補救考試與參考試卷沒有官方答對率，列在最後（依年份時不特別挪後）。列在最後不代表比較難，只是沒有數據可以排。答對率是各年當屆考生的結果，不同年度只能大致比較。</p></div></details>
+      <details class="ord-more" id="orderNote"><summary>這幾種順序怎麼排？</summary><div><p style="margin:6px 0 0;"><b>由易到難</b>：以一篇文章為單位，先算出這一篇各題全體考生答對率的平均，再從平均最高的文章開始出；<b>由難到易</b>則反過來。兩種順序遇到平均答對率相同的文章，都是年度較新的排前面。</p><p style="margin:6px 0 0;"><b>依年份</b>：新的年度在前；同一年先出正式考試，再出補考或補救考試，參考試卷依施測年度排入，各卷內照題號順序。</p><p style="margin:6px 0 0;"><b>隨機</b>：從符合條件的文章裡任意抽，做過的文章也可能再出現；單題模式下，抽到的文章的空格會打散出題。</p><p style="margin:6px 0 0;"><b>共同的規則</b>：由易到難、由難到易、依年份這三種順序，都會先出你<b>還沒做完</b>的文章（作答過的空格就算做過，答錯也算），做到一半的文章只出還沒做的空格，所以下一回會接著上一回出；如果整個範圍都做過了，就再練一輪。單題模式下，這三種順序都是一篇一篇接著出，同一篇的空格照題號順序。</p><p style="margin:6px 0 0;"><b>沒有答對率的文章</b>：補考、補救考試與參考試卷沒有官方答對率，列在最後（依年份時不特別挪後）。列在最後不代表比較難，只是沒有答對率可以排。答對率是各年當屆考生的結果，不同年度只能大致比較。</p></div></details>
 
       <label style="display:flex; align-items:center; gap:8px; margin-top:16px; font-size:13px; color:var(--ink-soft); cursor:pointer; font-family:'IBM Plex Mono','Noto Sans TC',monospace;">
         <input type="checkbox" id="testModeToggle" style="width:16px; height:16px; cursor:pointer;">
@@ -948,19 +998,20 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
 
       <div class="startRow"><div class="avail-note" id="availNote" role="status" aria-live="polite" hidden></div>
       <button class="big-btn" id="startBtn" onclick="startSession()">開始練習 →</button></div>
+</div>
     </div>
 
     <div class="card">
       <div class="home-lead">錯題本</div>
       <div class="stat-line"><span>目前累積錯題</span><span class="stat-badge" id="wrongCount">0</span></div>
-      <button class="ghost-btn" id="reviewBtn" onclick="startWrongReview()" style="margin-top:12px;">複習錯題 →</button>
+      <button class="ghost-btn" id="reviewBtn" onclick="startWrongReview()" style="margin-top:12px;">只練錯題本 →</button>
       <div class="pwBar"><button type="button" class="pwBtn" id="printWrongBtn" onclick="printWrongPassages()" disabled>🖨️ 列印錯題考卷</button><p class="pwSub" id="printWrongSub">把你答錯的題目所在的整篇文章印成考卷：有星號（★）的是上次答錯的格子，其他格可以順便重做；空白試卷，不含答案和解析。錯題本只存在這台裝置的這個瀏覽器裡；在紙本上重做不會更新錯題本，要回到畫面上再答對一次，那一題才會從錯題本移除。</p></div>
       <button class="ghost-btn" style="margin-top:8px; width:100%;" onclick="if(confirm('確定要清除錯題本嗎？此動作無法復原（學習歷程統計不會被清除）。')){localStorage.removeItem(WRONG_KEY);refreshWrongCount();}">清除錯題本</button>
     </div>
 
     <div class="card">
-      <div class="home-lead">學習歷程</div>
-      <div class="stat-line"><span>累積作答題數</span><span class="stat-badge" id="homeTotalCount">0</span></div>
+      <div class="home-lead">我的學習歷程</div>
+      <div class="stat-line"><span>已作答題數</span><span class="stat-badge" id="homeTotalCount">0</span></div>
       <div class="stat-line"><span>整體正確率</span><span class="stat-badge" id="homeAccuracy">0%</span></div>
       <button class="ghost-btn" onclick="showScreen('history'); renderHistory();" style="margin-top:12px;">查看詳細記錄 →</button>
     </div>
@@ -969,7 +1020,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
   <!-- HISTORY -->
   <div id="history">
     <div class="card">
-      <div class="home-lead">學習歷程</div>
+      <div class="home-lead">我的學習歷程</div>
       <div class="full-score" id="histOverallScore"></div>
       <div class="full-score-label">整體正確率（<span id="histTotalAttempts"></span> 題）</div>
       <div class="sec-title">各文法點表現</div>
@@ -2482,6 +2533,9 @@ try{ var hh0 = document.getElementById('home'); if(history.state && history.stat
         if(!hide) bg();
         to.hidden=hide;
       }).observe(bar);
+      var tick=false;
+      var sync=function(){tick=false;var r=bar.getBoundingClientRect();var hide=!(r.height>0&&r.bottom<=0);if(!hide)bg();to.hidden=hide;};
+      window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(sync);}},{passive:true});
     }
   }
 })();
