@@ -1013,7 +1013,7 @@ header .sub{text-wrap:balance;}
       <div class="home-lead">我的學習歷程</div>
       <div class="stat-line"><span>已作答題數</span><span class="stat-badge" id="homeTotalCount">0</span></div>
       <div class="stat-line"><span>整體正確率</span><span class="stat-badge" id="homeAccuracy">0%</span></div>
-      <button class="ghost-btn" onclick="showScreen('history'); renderHistory();" style="margin-top:12px;">查看詳細記錄 →</button>
+      <button class="ghost-btn" onclick="showScreen('history'); renderHistory();" style="margin-top:12px;">查看詳細紀錄 →</button>
     </div>
   </div>
 
@@ -1025,7 +1025,7 @@ header .sub{text-wrap:balance;}
       <div class="full-score-label">整體正確率（<span id="histTotalAttempts"></span> 題）</div>
       <div class="sec-title">各文法點表現</div>
       <div id="histByCategory"></div>
-      <div class="sec-title">最近作答記錄</div>
+      <div class="sec-title">最近作答紀錄</div>
       <div id="histRecent"></div>
       <div class="next-row">
         <button class="ghost-btn" onclick="backHome()">← 回克漏字首頁</button>
@@ -1198,7 +1198,7 @@ function renderHistory(){
       <span class="hc-bar"><span class="hc-bar-fill" style="width:${pct}%"></span></span>
       <span class="hc-stat">${d.correct}/${d.total}（${pct}%）</span>
     </div>`;
-  }).join('') : '<div class="hist-row"><span class="hc-name">尚無作答記錄</span></div>';
+  }).join('') : '<div class="hist-row"><span class="hc-name">尚無作答紀錄</span></div>';
 
   const recent = hist.slice(-15).reverse();
   document.getElementById('histRecent').innerHTML = recent.length ? recent.map(h=>{
@@ -1208,7 +1208,7 @@ function renderHistory(){
       <span>${timeStr}　${escapeHtml(h.category)}</span>
       <span class="${h.correct?'hr-ok':'hr-no'}">${h.correct?'✓ 答對':'✕ 答錯'}</span>
     </div>`;
-  }).join('') : '<div class="hist-recent-item">尚無作答記錄</div>';
+  }).join('') : '<div class="hist-recent-item">尚無作答紀錄</div>';
 }
 
 async function init(){
